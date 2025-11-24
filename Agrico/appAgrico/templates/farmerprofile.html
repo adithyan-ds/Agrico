@@ -1,0 +1,40 @@
+{% extends 'farmerheader.html' %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+    <div class="card shadow-lg border-0" style="max-width: 700px; width: 100%; border-radius: 15px; overflow: hidden;">
+        <!-- Profile Header without Image -->
+        <div class="profile-header text-center text-white" 
+             style="background: linear-gradient(135deg, #4CAF50, #2E7D32); padding: 40px 20px;">
+            <h2 class="fw-bold">{{ farmer.name }}</h2>
+            <p class="mb-0 text-white-50">Farmer Profile</p>
+        </div>
+
+        <!-- Card Body with Personal & Contact Details -->
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="fw-bold text-primary mb-3">Personal Details</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>🏡 Address:</strong> {{ farmer.address }}</li>
+                        <li><strong>⚤ Gender:</strong> {{ farmer.gender }}</li>
+                        <li><strong>📍 District:</strong> {{ farmer.district }}</li>
+                        <li><strong>🏙️ City:</strong> {{ farmer.city }}</li>
+                        <li><strong>📞 Phone:</strong> {{ farmer.contact }}</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="fw-bold text-primary mb-3">Contact Information</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>📧 Email:</strong> {{ farmer.login_id.email }}</li>
+                    </ul>
+                    <!-- Action Button -->
+                    <div class="text-center mt-4">
+                        <a href="{% url 'farmerproedit' %}" class="btn btn-warning px-4 py-2 fw-bold">✏️ Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

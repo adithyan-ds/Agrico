@@ -1,0 +1,28 @@
+{% extends 'governmentheader.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Product List</h1>
+    <div class="row">
+        {% for data in data %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <!-- Image display with correct fit -->
+                <img src="/media/{{ data.img }}" class="card-img-top" alt="{{ data.product_name }}" style="object-fit: cover; width: 100%; height: 300px;">
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ data.product_name }}</h5>
+                    <p class="card-text"><strong>Category:</strong> {{ data.category }}</p>
+                    <p class="card-text"><strong>Description:</strong> {{ data.description }}</p>
+                    <p class="card-text"><strong>Price:</strong> ${{ data.price }}</p>
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'subsidyproductupdate' data.id %}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{% url 'subsidyproductdelete' data.id %}" class="btn btn-danger btn-sm">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

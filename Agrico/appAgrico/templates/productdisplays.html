@@ -1,0 +1,146 @@
+{% extends 'farmerheader.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <style>
+        /* Custom Styles for the Product List */
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 15px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .product-quantity {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .action-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-approve {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-reject {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-approve:hover, .btn-reject:hover {
+            opacity: 0.8;
+        }
+
+        .toastify-custom {
+            background: #28a745;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<script>
+    window.onload = function() {
+        {% for message in messages %}
+        Toastify({
+            text: "{{ message|escapejs }}",
+            duration: 3000, // 3 seconds
+            close: true,
+            gravity: "top", // Position on top
+            position: "right", // Position on the right
+            className: "toastify-custom",
+            style: {
+                background: "{% if message.tags == 'success' %}#28a745{% elif message.tags == 'error' %}#dc3545{% elif message.tags == 'warning' %}#ffc107{% else %}#007bff{% endif %}",
+                borderRadius: "8px",
+                padding: "12px 20px",
+                fontSize: "16px",
+                fontWeight: "bold",
+            },
+        }).showToast();
+        {% endfor %}
+    };
+</script>
+
+<!-- Main Content Section -->
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Product List</h1>
+    
+    <div class="row">
+        {% for i in data %}
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="product-card">
+                <!-- Product Image -->
+                <div class="d-flex justify-content-center mb-3">
+                    <img src="/media/{{ i.product_id.img }}" alt="Product Image" class="product-img">
+                </div>
+                
+                <!-- Product Name -->
+                <div class="product-name text-center">{{ i.product_id.product_name }}</div>
+                
+                <!-- Product Quantity -->
+                <div class="product-quantity text-center">Quantity: {{ i.quantity }}</div>
+                
+                <!-- Actions (Approve / Reject) -->
+                <div class="text-center">
+                    {% if i.availability_status == 1 %}
+                    <button class="btn btn-approve" disabled>Approved</button>
+                    {% else %}
+                    <a href="{% url 'productapprove' i.id %}" class="action-btn btn-approve">Approve</a>
+                    {% endif %}
+
+                    {% if i.availability_status == 2 %}
+                    <button class="btn btn-reject" disabled>Rejected</button>
+                    {% else %}
+                    <a href="{% url 'productreject' i.id %}" class="action-btn btn-reject">Reject</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
+
+{% endblock %}

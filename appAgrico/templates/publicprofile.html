@@ -1,0 +1,40 @@
+{% extends 'publicheader.html' %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+    <div class="card shadow-lg border-0" style="max-width: 700px; width: 100%; border-radius: 15px; overflow: hidden;">
+        <!-- Profile Header without Image -->
+        <div class="profile-header text-center text-white" 
+             style="background: linear-gradient(135deg, #4CAF50, #2E7D32); padding: 40px 20px;">
+            <h2 class="fw-bold">{{ public.name }}</h2>
+            <p class="mb-0 text-white-50"></p>
+        </div>
+
+        <!-- Card Body with Personal & Contact Details -->
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="fw-bold text-primary mb-3">Personal Details</h5>
+                    <ul class="list-unstyled">
+                        {% comment %} <li><strong>🏡 Address:</strong> {{ public.address }}</li> {% endcomment %}
+                        {% comment %} <li><strong>⚤ Gender:</strong> {{ public.gender }}</li> {% endcomment %}
+                        {% comment %} <li><strong>📍 District:</strong> {{ public.district }}</li>
+                        <li><strong>🏙️ City:</strong> {{ public.city }}</li> {% endcomment %}
+                        <li><strong>📞 Phone:</strong> {{ public.contact }}</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="fw-bold text-primary mb-3">Contact Information</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>📧 Email:</strong> {{ public.login_id.email }}</li>
+                    </ul>
+                    <!-- Action Button -->
+                    <div class="text-center mt-4">
+                        <a href="{% url 'publicproedit' %}" class="btn btn-warning px-4 py-2 fw-bold">✏️ Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

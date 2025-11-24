@@ -1,0 +1,37 @@
+{% extends 'farmerheader.html' %}
+{% block content %}
+<center>
+<h1></h1>
+    <table  align="center" class="table table-responsive">
+        
+        <tr>
+            <th>product_name</th>
+            <th>user_name</th>
+            <th>contact</th>
+            <th>price</th>
+           
+
+        </tr>
+        
+        {% for i in purchasedata %}
+        <tr>
+             {% comment %} <td><img src="/media/{{ i.img }}" alt="" width="80px" height="80px"></td> {% endcomment %}
+                <td>{{ i.data.product_id.product_name }}</td>
+                <td>{{ i.public_id.name}}</td> 
+                <td>{{ i.public_id.contact}}</td>
+                <td>{{ i.data.product_id.price}}</td>
+                <!-- <td><i class="fa fa-shopping-cart" aria-hidden="true"></i></td> -->
+
+                {% comment %} <td><a href ="{% url 'addtocart' data.id %}"><i class="fa fa-shopping-cart" aria-hidden="true"></i></a></td> {% endcomment %}
+                
+                <td><a href ="">act</a></td>
+             
+             
+        </tr>
+    
+        
+        {% endfor %}
+    
+        </table>
+        </center>
+        {% endblock %}

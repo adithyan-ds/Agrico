@@ -1,0 +1,25 @@
+{% extends 'publicheader.html' %}
+{% block content %}
+
+<html>
+ <head>
+    
+ </head> 
+ <body>
+    <center>
+    <h1>QUANTITY</h1>
+    <script>
+      
+    </script>
+    <form  method="POST">
+
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">save</button> 
+
+    </form>
+   
+</center>
+ </body>  
+</html>
+{% endblock %}

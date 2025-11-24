@@ -1,0 +1,93 @@
+# ======================
+# Python
+# ======================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+env/
+venv/
+myenv/
+.venv/
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+wheels/
+share/python-wheels/
+*.egg-info/
+.eggs-info/
+.installed.cfg
+*.egg
+
+# Bytecode cache
+*.pyo
+*.pyd
+*.pdb
+
+# ======================
+# Django
+# ======================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Static and media files
+staticfiles/
+media/
+static/
+
+# Django specific
+*.pot
+*.mo
+*.log
+*.sqlite3
+
+# ======================
+# Environment / Sensitive Files
+# ======================
+.env
+.env.local
+.env.production
+.secret_key
+secrets.json
+
+# ======================
+# IDE / OS Files
+# ======================
+# VS Code
+.vscode/
+.code-workspace
+
+# JetBrains
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Windows system files
+Thumbs.db
+
+# ======================
+# TensorFlow / Model Files
+# ======================
+*.h5
+*.keras
+*.pb
+checkpoints/
+models/
+saved_model/
+model/
+
+# ======================
+# Git backup
+# ======================
+*.orig

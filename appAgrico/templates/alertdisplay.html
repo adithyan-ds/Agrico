@@ -1,0 +1,80 @@
+{% extends 'farmerheader.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+
+       
+        /* Custom Styling for the Table */
+        .table th, .table td {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .table {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .table thead {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .message {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .date {
+            color: #888;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    
+
+    <table class="table table-responsive table-bordered">
+        <thead>
+            <tr>
+                <th>Message</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in data %}
+            <tr>
+                <td class="message">{{ data.messages }}</td>
+                <td class="date">{{ data.current_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+{% endblock %}

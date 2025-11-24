@@ -1,0 +1,147 @@
+{% extends 'publicheader.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Toastify CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <style>
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-card-body {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-top: 10px;
+        }
+
+        .btn-custom {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: #ff6f61;
+            border-color: #ff6f61;
+        }
+
+        .btn-primary:hover {
+            background-color: #e55c4d;
+            border-color: #e55c4d;
+        }
+
+        .btn-success {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .btn-success:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .toastify {
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Product List</h1>
+
+        <!-- Product Cards Grid -->
+        <div class="row g-4">
+            {% for data in data %}
+            <div class="col-md-3 col-sm-6">
+                <div class="product-card">
+                    <!-- Product Image -->
+                    <img src="/media/{{ data.img }}" alt="{{ data.product_name }}">
+
+                    <div class="product-card-body">
+                        <h5 class="product-name">{{ data.product_name }}</h5>
+                        <p class="text-muted">{{ data.category }}</p>
+                        <p>{{ data.description|truncatewords:15 }}</p>
+                        <p class="product-price">₹{{ data.price }}</p>
+
+                        <!-- Buttons -->
+                        <a href="{% url 'addtocart' data.id %}" class="btn btn-primary btn-custom">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </a>
+
+                        
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        window.onload = function () {
+            {% for message in messages %}
+            Toastify({
+                text: "{{ message|escapejs }}",
+                duration: 3000, // 3 seconds
+                close: true,
+                gravity: "top", // Position on top
+                position: "right", // Position on the right
+                className: "custom-toast",
+                style: {
+                    background: "{% if message.tags == 'success' %}linear-gradient(to right, #28a745, #218838){% elif message.tags == 'error' %}linear-gradient(to right, #dc3545, #c82333){% elif message.tags == 'warning' %}linear-gradient(to right, #ffc107, #e0a800){% else %}linear-gradient(to right, #007bff, #0056b3){% endif %}",
+                    color: "#fff"
+                },
+            }).showToast();
+            {% endfor %}
+        };
+    </script>
+
+</body>
+
+</html>
+
+{% endblock %}

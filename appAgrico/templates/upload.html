@@ -1,0 +1,56 @@
+{% extends 'farmerheader.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="page-wrapper">
+    <div class="container" style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 80vh;
+        padding: 20px;
+    ">
+        <h2 style="text-align: center; margin-bottom: 20px;">Leaf Disease Prediction</h2>
+        
+        <div style="
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        ">
+            <form method="POST" enctype="multipart/form-data" style="text-align: center;">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" style="
+                    background-color: #007bff;
+                    color: white;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    border: none;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: background-color 0.3s ease, transform 0.2s ease;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                "
+                onmouseover="this.style.backgroundColor='#0056b3'; this.style.transform='scale(1.05)'"
+                onmouseout="this.style.backgroundColor='#007bff'; this.style.transform='scale(1)'"
+                >Predict</button>
+            </form>
+
+            {% if prediction %}
+                <div style="margin-top: 25px;">
+                    <p class="prediction" style="font-size: 18px;">Predicted Disease: <strong>{{ prediction }}</strong></p>
+                    <h4>Recommended Fertilizer:</h4>
+                    <p>{{ fertilizer }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

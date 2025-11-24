@@ -1,0 +1,108 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="stylesheet" href="{% static 'payment/style.css' %}">
+
+</head>
+<body>
+
+  <style>
+    body {
+        background-image: url("{% static 'payment/pay.webp' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+  </style>
+  
+
+  
+  
+<!-- partial:index.partial.html -->
+<div class="main">
+  <script>
+    {% for message in messages %}
+      alert({{ message }});
+    {% endfor %}
+    </script>
+  
+<div class="container">
+    
+<div class="heading">
+  
+  
+  <h1>Payment details</h1>
+  <form method= "POST">
+   {% csrf_token %}
+
+  
+  <label for="name">Name</label>
+    <input type="text" id="name" name="holder_name" placeholder="Name"/>
+  <br>
+  <label for="card">Card number</label>
+  <input 
+    type="text" 
+    id="card" 
+    name="card_number" 
+    placeholder="0000 0000 0000 0000"
+    minlength="11" 
+    maxlength="12" 
+    required
+    oninput="formatCardNumber(this)" 
+  />
+  <br>
+
+  <div class="exp-cvc">
+      <div class="expiration">
+        <label for="expiry">Expiration date</label>
+        <input 
+          type="text" 
+          name="expiry_date" 
+          id="expiry" 
+          placeholder="MM/YY" 
+          maxlength="5" 
+          required 
+          oninput="formatExpiryDate(this)" 
+        />
+        <br>
+    </div>
+    <div class="security">
+  <label for="cvc">CVC</label>
+    <input type="text" minlength="3" maxlength="4" id="cvc" name="cvv" placeholder="XXX" />
+  <br>
+  
+    </div>
+  </div>
+<div class="btn">
+  <button type="submit" >
+    SUBMIT
+  </button>
+    
+           
+  </div>
+</form>
+
+
+
+</div>
+</div>
+</div>
+<script>
+  // Function to automatically format Expiry Date as MM/YY
+  function formatExpiryDate(input) {
+    // Remove any non-digit characters
+    input.value = input.value.replace(/\D/g, '');
+
+    // If the value is 2 digits long, add a slash
+    if (input.value.length > 2) {
+      input.value = input.value.substring(0, 2) + '/' + input.value.substring(2, 4);
+    }
+  }
+</script>
+  
+</body>
+</html>

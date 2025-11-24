@@ -1,0 +1,28 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+
+
+<html>
+    <head>
+        <title>Edit product</title>
+    </head>
+    <body>
+        <center>
+        <h1>Edit </h1>
+        <form method="post">
+            {%csrf_token %}
+            {{ form.as_p}}
+            <button type="submit">save changes</button>
+        </form>
+        {% if  messages %}
+            <ul>
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+         </ul>
+        {% endif %}
+        </center>
+        
+    </body>  
+</html>
+    {% endblock %}

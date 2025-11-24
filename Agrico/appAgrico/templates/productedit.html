@@ -1,0 +1,30 @@
+{% extends 'farmerheader.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Product List</h1>
+
+    <!-- Flexbox Grid for Products -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for user in user %}
+        <div class="col">
+            <div class="product-item p-3 border rounded-3 shadow-sm">
+                <div class="product-image mb-3">
+                    <img src="/media/{{ user.img }}" alt="{{ user.product_name }}" class="img-fluid" style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="product-details">
+                    <h5 class="product-name">{{ user.product_name }}</h5>
+                    <p><strong>Category:</strong> {{ user.category }}</p>
+                    <p><strong>Description:</strong> {{ user.description }}</p>
+                    <p><strong>Price:</strong> {{ user.price }}</p>
+                </div>
+                <div class="d-flex justify-content-between mt-3">
+                    <a href="{% url 'productupdate' user.id %}" class="btn btn-primary btn-sm">Edit</a>
+                    <a href="{% url 'productdelete' user.id %}" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'adminheader.html' %}
+{% block content %}
+<center>
+    <table  align="center" class="table table-responsive">
+        
+        <tr>
+            
+            <th>product_name </th>
+            <th>category</th>
+            <th>description</th>
+            <th>price</th>
+
+        </tr>
+        
+        {% for user in user %}
+        <tr>
+        
+                <td>{{ user.product_name }}</td>
+                <td>{{ user.category}}</td>
+                <td>{{ user.description}}</td>
+                <td>{{ user.price}}</td>
+                 <!-- <td><a href ="{}">edit</a></td>
+             <td><a href ="{}">delete</a></td> -->
+             
+             
+        </tr>
+    
+        
+        {% endfor %}
+    
+        </table>
+        </center>
+        {% endblock %}
